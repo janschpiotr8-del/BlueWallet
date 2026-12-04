@@ -1,5 +1,6 @@
 import Foundation
 import React
+import UIKit
 
 @objc(EventEmitter)
 class EventEmitter: RCTEventEmitter, NativeEventEmitterSpec {
@@ -47,6 +48,13 @@ class EventEmitter: RCTEventEmitter, NativeEventEmitterSpec {
     @objc func sendSharedImagePending() {
         guard hasListeners else { return }
         sendEvent(withName: "onSharedImagePending", body: nil)
+    }
+
+    @objc func getClipboardChangeCount(_ resolve: @escaping RCTPromiseResolveBlock,
+                                       rejecter reject: RCTPromiseRejectBlock) {
+        DispatchQueue.main.async {
+            resolve(UIPasteboard.general.changeCount)
+        }
     }
 
     @objc func consumePendingSharedImage(_ resolve: @escaping RCTPromiseResolveBlock,

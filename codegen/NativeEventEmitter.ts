@@ -8,6 +8,7 @@ export interface Spec extends TurboModule {
   removeListeners(count: Double): void;
   getMostRecentUserActivity(): Promise<UnsafeObject | null>;
   consumePendingSharedImage(): Promise<string | null>;
+  getClipboardChangeCount(): Promise<Double>;
 }
 
 const moduleProxy = TurboModuleRegistry.getEnforcing<Spec>('EventEmitter');
